@@ -28,7 +28,7 @@ st.markdown(
 st.set_page_config(layout="wide")
 selected = option_menu(
     menu_title="Menu",
-    options=["Pivot Pending Claims Aged", "Visualisasi Data Pending (Cashless)"],
+    options=["Tabel Pivot Pending Claims", "Visualisasi Data Pending (Cashless)"],
     menu_icon="columns-gap",
         icons=[        
         "gear-fill",          
@@ -73,12 +73,12 @@ if selected == "Visualisasi Data Pending (Cashless)":
     pilihan_asli = svg_files[pilihan_baru]
     # Render SVG yang dipilih
     render_svg(pilihan_asli)
-if selected == "Pivot Pending Claims Aged":
+if selected == "Tabel Pivot Pending Claims":
     import io, os
     from cryptography.fernet import Fernet
     from datetime import datetime, timedelta
     tanggal_kemarin = (datetime.now() - timedelta(days=1)).strftime("%d %B %Y")
-    st.title(f"Pivot Pending Claims #update-{tanggal_kemarin}")
+    st.title(f"Pivot Pending Claims update-{tanggal_kemarin}")
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
    
@@ -98,10 +98,10 @@ if selected == "Pivot Pending Claims Aged":
                     continue
         
     kategori_map = { 
-        1: "1 - Tampilkan Pivot Aging Dokumen yang Belum Diterima (Cashless)",
-        2: "2 - Tampilkan Pivot Aging Reimburse yang Pending",
-        3: "3 - Tampilkan Pivot Aging untuk Reimburse yang Belum Selesai payment/ Status 58",
-        4: "4 - Tampilkan Pivot Aging Allianz/Allisya yang belum Selesai payment/ Status 58"
+        1: "1 - Pivot Aging Dokumen yang Belum Diterima (Cashless)",
+        2: "2 - Pivot Aging Reimburse yang Pending",
+        3: "3 - Pivot Aging untuk Reimburse yang Belum Selesai payment/ Status 58",
+        4: "4 - Pivot Aging Allianz/Allisya yang belum Selesai payment/ Status 58"
     }
 
     pilihan = st.selectbox(
