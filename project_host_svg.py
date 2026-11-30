@@ -28,7 +28,7 @@ st.markdown(
 st.set_page_config(layout="wide")
 selected = option_menu(
     menu_title="Menu",
-    options=["Visualisasi Data Pending (Cashless)", "Pivot Pending Claims Aged"],
+    options=["Pivot Pending Claims Aged", "Visualisasi Data Pending (Cashless)"],
     menu_icon="columns-gap",
         icons=[        
         "gear-fill",          
