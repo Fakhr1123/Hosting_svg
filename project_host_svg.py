@@ -4,8 +4,27 @@ import pandas as pd
 from st_aggrid import AgGrid, GridOptionsBuilder
 from streamlit_option_menu import option_menu
 import re
-
-
+###CSS
+st.set_page_config(layout="wide")
+###CSS
+st.markdown(
+    """
+    <style>
+    [data-testid="stToolbar"] {
+        visibility: hidden;
+        height: 0%;
+        position: fixed;
+    }
+    [data-testid="stDecoration"] {
+        visibility: hidden;
+        height: 0%;
+        position: fixed;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+###Python
 st.set_page_config(layout="wide")
 selected = option_menu(
     menu_title="Menu",
