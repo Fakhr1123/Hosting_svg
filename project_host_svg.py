@@ -97,10 +97,11 @@ if selected == "Pivot Pending Claims Aged":
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
     
         try:
+            key_
             df = muat_file_enc(nama_file)
             st.success(f"Berhasil memuat: **{nama_file}** ({len(df)} baris)")
             gb = GridOptionsBuilder.from_dataframe(df)
-            gb.configure_default_column(filter=True, floatingFilter=True, resizable=True)
+            gb.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
             gb.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions = gb.build()
             AgGrid(
@@ -110,6 +111,7 @@ if selected == "Pivot Pending Claims Aged":
                 height=650,
                 use_container_width=True,
                 key=f"grid_{nama_file}",
+                enable_enterprise_modules=True
             )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
@@ -118,21 +120,22 @@ if selected == "Pivot Pending Claims Aged":
     if state_key not in st.session_state:
         st.session_state[state_key] = False
 
-    def ubah_status_detail(kunci):
+    def trigger_detail(kunci):
         st.session_state[kunci] = not st.session_state[kunci]
+    
     if st.session_state[state_key]:
         st.button(
             f"Sembunyikan detail pivot-{kategori_map[pilihan]}",
             key = f"buka button {pilihan}",
             type = "primary",
-            on_click = ubah_status_detail,
+            on_click = trigger_detail,
             args = (state_key,),
         )
     else:
          st.button(
             f"Tampilkan detail pivot-{kategori_map[pilihan]}",
             key = f"tutup button {pilihan}",
-            on_click = ubah_status_detail,
+            on_click = trigger_detail,
             args = (state_key,),)
             
     if st.session_state[state_key]:
