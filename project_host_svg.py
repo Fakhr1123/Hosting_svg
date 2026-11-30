@@ -97,7 +97,7 @@ if selected == "Pivot Pending Claims Aged":
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
     
         try:
-            key_
+            #key_
             df = muat_file_enc(nama_file)
             st.success(f"Berhasil memuat: **{nama_file}** ({len(df)} baris)")
             gb = GridOptionsBuilder.from_dataframe(df)
