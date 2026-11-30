@@ -111,7 +111,7 @@ if selected == "Pivot Pending Claims Aged":
                 height=650,
                 use_container_width=True,
                 key=f"grid_{nama_file}",
-                enable_enterprise_modules=True
+                enable_enterprise_modules=True,
             )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
@@ -145,7 +145,7 @@ if selected == "Pivot Pending Claims Aged":
             df_patient = muat_file_enc(name_file)
             st.success(f"Berhasil memuat: **{name_file}** ({len(df_patient)} baris)")
             gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
-            gb_pt.configure_default_column(filter=True, floatingFilter=True, resizable=True)
+            gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
             AgGrid(
@@ -155,6 +155,7 @@ if selected == "Pivot Pending Claims Aged":
                 height=650,
                 use_container_width=True,
                 key=f"grid_{name_file}",
+                enable_enterprise_modules=True,
             )
         except Exception as e:
             st.error(f"Gagal memuat {name_file}: {e}")
