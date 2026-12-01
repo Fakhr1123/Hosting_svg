@@ -87,15 +87,22 @@ if selected == "Tabel Pivot Pending Claims":
         path_file = os.path.join(base_dir, nama_file)
         with open (path_file, "rb") as f:
             encrypted_data = f.read()
+            
+       error_log = []
         for i in range(1, 9):
             key = st.secrets.get(f"EXCEL_RAHASIOOI_KEY_{i}")
-            if key:
-                try:
-                    cipher = Fernet(key.encode())
-                    decrypted_data = cipher.decrypt(encrypted_data)
-                    return pd.read_excel(io.BytesIO(decrypted_data))
-                except Exception:
-                    continue
+            if not key:
+                error_log.append(f"Key {i}: Kosong/tidak ditemukan di Secrets")
+                continue
+            try:
+                cipher = Fernet(key.strip().encode())
+                decrypted_data = cipher.decrypt(encrypted_data)
+                return pd.read_excel(io.BytesIO(decrypted_data))
+            except Exception as e:
+                error_log.append(f"Key {i}: {type(e).__name__} - {e}")
+        
+        raise ValueError(" | ".join(error_log))
+
         
     kategori_map = { 
         1: "1 - Pivot Aging Dokumen yang Belum Diterima (Cashless)",
