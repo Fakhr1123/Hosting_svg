@@ -88,7 +88,7 @@ if selected == "Tabel Pivot Pending Claims":
         with open (path_file, "rb") as f:
             encrypted_data = f.read()
             
-       error_log = []
+        error_log = []
         for i in range(1, 9):
             key = st.secrets.get(f"EXCEL_RAHASIOOI_KEY_{i}")
             if not key:
