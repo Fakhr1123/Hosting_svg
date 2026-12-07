@@ -82,7 +82,7 @@ if selected == "Tabel Pivot Pending Claims":
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
    
-    @st.cache_data
+    @st.cache_data(ttl=1200)
     def muat_file_enc(nama_file):
         path_file = os.path.join(base_dir, nama_file)
         with open (path_file, "rb") as f:
