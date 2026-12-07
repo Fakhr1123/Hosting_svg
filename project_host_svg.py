@@ -89,7 +89,7 @@ if selected == "Tabel Pivot Pending Claims":
             encrypted_data = f.read()
             
         error_log = []
-        for i in range(1, 9):
+        for i in range(1, 11):
             key = st.secrets.get(f"EXCEL_RAHASIOOI_KEY_{i}")
             if not key:
                 error_log.append(f"Key {i}: Kosong/tidak ditemukan di Secrets")
@@ -108,7 +108,8 @@ if selected == "Tabel Pivot Pending Claims":
         1: "1 - Pivot Aging Dokumen yang Belum Diterima (Cashless)",
         2: "2 - Pivot Aging Reimburse yang Pending",
         3: "3 - Pivot Aging untuk Reimburse yang Belum Selesai payment/ Status 58",
-        4: "4 - Pivot Aging Allianz/Allisya yang belum Selesai payment/ Status 58"
+        4: "4 - Pivot Aging Allianz/Allisya yang belum Selesai payment/ Status 58",
+        5: "5 - Pivot Aging Belum 58 All Payor "
     }
 
     pilihan = st.selectbox(
