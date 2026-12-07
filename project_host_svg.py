@@ -109,7 +109,7 @@ if selected == "Tabel Pivot Pending Claims":
         2: "2 - Pivot Aging Reimburse yang Pending",
         3: "3 - Pivot Aging untuk Reimburse yang Belum Selesai payment/ Status 58",
         4: "4 - Pivot Aging Allianz/Allisya yang belum Selesai payment/ Status 58",
-        5: "5 - Pivot Aging Belum 58 All Payor "
+        5: "5 - Pivot Aging Belum 58 All Payor"
     }
 
     pilihan = st.selectbox(
