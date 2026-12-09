@@ -25,7 +25,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 ###Python
-st.set_page_config(layout="wide")
 selected = option_menu(
     menu_title="Menu",
     options=["Tabel Pivot Pending Claims", "Visualisasi Data Pending (Cashless)"],
@@ -175,7 +174,7 @@ if selected == "Tabel Pivot Pending Claims":
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
-            AgGrid(
+            grid_response = AgGrid(
                 df_patient,
                 gridOptions=gridOptions_pt,
                 fit_columns_on_grid_load=False,
@@ -183,6 +182,19 @@ if selected == "Tabel Pivot Pending Claims":
                 use_container_width=True,
                 key=f"grid_{name_file}",
                 enable_enterprise_modules=True,
+                data_return_mode = "FILTERED_AND_SORTED",
             )
+            df_filtered = grid_response["data"]
+            if not df_filtered.empty:
+                buffer = io.BytesIO()
+                df_filtered.to_excel(buffer, index = False)
+                st.download_button(
+                    label = f"Download data yang sudah difilter sebanyak-({len(df_filtered)}) baris",
+                    data = buffer.getvalue(),
+                    file_name = f"patient_pending_{pilihan}.xlsx",
+                    mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    key = f"filter_btn_{pilihan}",
+                )
+                    
         except Exception as e:
             st.error(f"Gagal memuat {name_file}: {e}")
