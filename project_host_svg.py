@@ -42,7 +42,7 @@ if selected == "Visualisasi Data Pending (Cashless)":
     svg_files = {"Grafik Performa Aging> 30H":"grafik claim monitoring (1).svg",
         "Provider Pending> 3 Claim Pending Aging> 15H":"grafik claim monitoring (2).svg",
         "Grafik Pending Aging Tertinggi":"grafik claim monitoring (3).svg",
-        "Grafik Top 10 Pending":"grafik claim monitoring (4).svg"}
+        "Grafik Top 20 Pending":"grafik claim monitoring (4).svg"}
     
     
     def render_svg(file_path):
