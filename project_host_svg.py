@@ -169,7 +169,7 @@ if selected == "Tabel Pivot Pending Claims":
         st.subheader(f"Detail Pending - {kategori_map[pilihan]}")
         try:
             df_patient = muat_file_enc(name_file)
-            st.success(f"Berhasil memuat: **{name_file}** ({len(df_patient)} baris)")
+            st.success(f"Total claim Pending **{name_file}** sebanyak ({len(df_patient)} claim)")
             gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
