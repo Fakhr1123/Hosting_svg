@@ -123,24 +123,39 @@ if selected == "Tabel Pivot Pending Claims":
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
     
         try:
-            #key_
-            df = muat_file_enc(nama_file)
-            df["Claims ID"]= pd.to_numeric(df["Claims ID"], errors = "coerce") #tambahan
-            st.success(f"Berhasil memuat: **{nama_file}** ({len(df)} baris)")
-            gb = GridOptionsBuilder.from_dataframe(df)
-            gb.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
-            gb.configure_column("Claims ID", filter = "agNumberColumnFilter") #tambahan
-            gb.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
-            gridOptions = gb.build()
-            AgGrid(
-                df,
-                gridOptions=gridOptions,
-                fit_columns_on_grid_load=False,
-                height=650,
-                use_container_width=True,
-                key=f"grid_{nama_file}",
-                enable_enterprise_modules=True,
+        df_patient = muat_file_enc(name_file).copy()
+        df_patient.columns = df_patient.columns.str.strip()
+
+        if "Claims ID" in df_patient.columns:
+            df_patient["Claims ID"] = pd.to_numeric(df_patient["Claims ID"], errors="coerce")
+
+        st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+
+        gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
+        gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
+
+        # Terapkan filter angka khusus untuk Claims ID
+        if "Claims ID" in df_patient.columns:
+            gb_pt.configure_column(
+                "Claims ID",
+                filter="agNumberColumnFilter",
+                floatingFilter=True,
+                type=["numericColumn"]
             )
+
+        gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
+        gridOptions_pt = gb_pt.build()
+
+        grid_response = AgGrid(
+            df_patient,
+            gridOptions=gridOptions_pt,
+            fit_columns_on_grid_load=False,
+            height=650,
+            use_container_width=True,
+            key=f"grid_v2_{name_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
+            enable_enterprise_modules=True,
+            data_return_mode="FILTERED_AND_SORTED",
+        )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
 
