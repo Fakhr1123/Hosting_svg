@@ -125,6 +125,7 @@ if selected == "Tabel Pivot Pending Claims":
         try:
             #key_
             df = muat_file_enc(nama_file)
+            df["Claims ID"]= pd.to_numeric(df["Claims ID"], errors = "coerce") #tambahan
             st.success(f"Berhasil memuat: **{nama_file}** ({len(df)} baris)")
             gb = GridOptionsBuilder.from_dataframe(df)
             gb.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
