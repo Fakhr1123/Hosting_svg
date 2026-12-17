@@ -152,7 +152,7 @@ if selected == "Tabel Pivot Pending Claims":
                 fit_columns_on_grid_load=False,
                 height=650,
                 use_container_width=True,
-                key=f"grid_v2_{name_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
+                key=f"grid_v2_{nama_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
                 enable_enterprise_modules=True,
                 data_return_mode="FILTERED_AND_SORTED",
             )
