@@ -123,7 +123,7 @@ if selected == "Tabel Pivot Pending Claims":
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
     
         try:
-            df_patient = muat_file_enc(name_file).copy()
+            df_patient = muat_file_enc(nama_file).copy()
             df_patient.columns = df_patient.columns.str.strip()
     
             if "Claims ID" in df_patient.columns:
