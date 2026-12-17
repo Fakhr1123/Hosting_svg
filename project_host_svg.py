@@ -188,7 +188,17 @@ if selected == "Tabel Pivot Pending Claims":
             df_patient = muat_file_enc(name_file)
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
             gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
-            gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
+            gb_pt.configure_default_column(
+                filter="agSetColumnFilter",
+                floatingFilter=True,
+                resizable=True
+            )
+            for col in df_patient.select_dtypes(include="number").columns:
+                gb_pt.configure_column(
+                    col,
+                    filter="agNumberColumnFilter",
+                    type=["numericColumn"]
+                )
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
             grid_response = AgGrid(
