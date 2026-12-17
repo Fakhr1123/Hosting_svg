@@ -164,7 +164,7 @@ if selected == "Tabel Pivot Pending Claims":
         st.session_state[state_key] = False
 
     def trigger_detail(kunci):
-        st.session_state[kunci] = not st.session_state[kunci] #defaultnya not jika tidak ditekan maka akan tidak muncul
+        st.session_state[kunci] = not st.session_state.get(kunci, False) #defaultnya not jika tidak ditekan maka akan tidak muncul
     
     if st.session_state[state_key]:
         st.button(
