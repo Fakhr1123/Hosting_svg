@@ -128,6 +128,7 @@ if selected == "Tabel Pivot Pending Claims":
             st.success(f"Berhasil memuat: **{nama_file}** ({len(df)} baris)")
             gb = GridOptionsBuilder.from_dataframe(df)
             gb.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
+            gb.configure_column("Claims ID", filter = "agNumberColumnFilter") #tambahan
             gb.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions = gb.build()
             AgGrid(
