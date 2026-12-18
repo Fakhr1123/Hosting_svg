@@ -4,6 +4,7 @@ import pandas as pd
 from st_aggrid import AgGrid, GridOptionsBuilder
 from streamlit_option_menu import option_menu
 import re
+import traceback
 ###CSS
 st.set_page_config(layout="wide")
 ###CSS
@@ -240,5 +241,6 @@ if selected == "Tabel Pivot Pending Claims":
                 )
                     
         except Exception as e:
-            st.error(f"Gagal memuat {name_file}: {e}")
+            st.error(f"Gagal memuat {filename}: {e}")
+            st.code(traceback.format_exc())
 #################
