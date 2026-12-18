@@ -199,7 +199,7 @@ if selected == "Tabel Pivot Pending Claims":
                     )
             
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
-            for col in df_patient.select_dtypes(include = ["number", "float", "int64").columns:
+            for col in df_patient.select_dtypes(include = ["number", "float", "int64"]).columns:
             #gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
                 gb_pt.configure_column( col,
                     filter="agNumberColumnFilter",
