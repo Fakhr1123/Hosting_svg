@@ -4,7 +4,6 @@ import pandas as pd
 from st_aggrid import AgGrid, GridOptionsBuilder
 from streamlit_option_menu import option_menu
 import re
-import traceback
 ###CSS
 st.set_page_config(layout="wide")
 ###CSS
