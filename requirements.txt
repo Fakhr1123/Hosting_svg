@@ -4,4 +4,4 @@ pandas
 streamlit-option-menu
 openpyxl
 cryptography
-traceback
+
