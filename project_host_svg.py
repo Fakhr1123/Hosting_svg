@@ -207,6 +207,14 @@ if selected == "Tabel Pivot Pending Claims":
                 resizable=True
             )
             #bagian yang dihapus
+            for col in kolom_angka:
+                if col in df_patient.columns:
+                    gb_detail.configure_column(
+                        col,
+                        filter="agSetColumnFilter",
+                        floatingFilter=True,
+                        resizable=True
+                    )
             gb_detail.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_detail.build()
             grid_response = AgGrid(
@@ -215,7 +223,7 @@ if selected == "Tabel Pivot Pending Claims":
                 fit_columns_on_grid_load=False,
                 height=650,
                 use_container_width=True,
-                key=f"grid_v3_{name_file}",
+                key=f"grid_v4_{name_file}",
                 enable_enterprise_modules=True,
                 data_return_mode = "FILTERED_AND_SORTED",
             )
