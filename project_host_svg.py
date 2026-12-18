@@ -192,7 +192,7 @@ if selected == "Tabel Pivot Pending Claims":
             df_patient = df_patient.copy()
             df_patient.columns = df_patient.columns.str.strip()
             kolom_angka = ["Claims ID", "Claims Status", "Aging", "Last Transaction Status", "Amount Incurred"]
-            for col in kolom_angka:
+            for col in df_patient.columns:
                 if col in df_patient.columns:
                     df_patient[col] = pd.to_numeric(
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
