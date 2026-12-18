@@ -206,13 +206,7 @@ if selected == "Tabel Pivot Pending Claims":
                 floatingFilter=True,
                 resizable=True
             )
-            for col in df_patient.select_dtypes(include = ["number", "float", "int64"]).columns:
-                gb_detail.configure_column( col,
-                    filter="agNumberColumnFilter",
-                    floatingFilter=True,
-                    resizable=True,
-                    type=["numericColumn"]
-                )
+            #bagian yang dihapus
             gb_detail.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_detail.build()
             grid_response = AgGrid(
