@@ -36,7 +36,7 @@ selected = option_menu(
     default_index=0,
     orientation="vertical"
 )
-
+##########
 if selected == "Visualisasi Data Pending (Cashless)":
 
     svg_files = {"Grafik Performa Aging> 30H":"grafik claim monitoring (1).svg",
@@ -72,6 +72,7 @@ if selected == "Visualisasi Data Pending (Cashless)":
     pilihan_asli = svg_files[pilihan_baru]
     # Render SVG yang dipilih
     render_svg(pilihan_asli)
+###################
 if selected == "Tabel Pivot Pending Claims":
     import io, os
     from cryptography.fernet import Fernet
@@ -102,7 +103,7 @@ if selected == "Tabel Pivot Pending Claims":
         
         raise ValueError(" | ".join(error_log))
 
-        
+#################        
     kategori_map = { 
         1: "1 - Pivot Aging Dokumen yang Belum Diterima (Cashless)",
         2: "2 - Pivot Aging Reimburse yang Pending",
@@ -159,6 +160,7 @@ if selected == "Tabel Pivot Pending Claims":
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
 
+##################
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
         st.session_state[state_key] = False
@@ -180,25 +182,37 @@ if selected == "Tabel Pivot Pending Claims":
             key = f"buka button {pilihan}",
             on_click = trigger_detail,
             args = (state_key,),)
-            
+        
+###############
     if st.session_state[state_key]:
         name_file = f"patient_pending_{pilihan}.enc"
         st.subheader(f"Detail Pending - {kategori_map[pilihan]}")
         try:
             df_patient = muat_file_enc(name_file)
+            df_patient = df_patient.copy()
+            df_patient.columns = df_patient.columns.str.strip()
+            kolom_angka = ["Claims ID", "Claims Status", "Aging", "Last Transaction Status", "Amount Incurred"]
+            for col in kolom_angka:
+                if col in df_patient.columns:
+                    df_patient[col] = pd.to_numeric(
+                        df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
+                    )
+            
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
-            gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
-            gb_pt.configure_default_column(
-                filter="agSetColumnFilter",
-                floatingFilter=True,
-                resizable=True
-            )
-            for col in df_patient.select_dtypes(include="number").columns:
-                gb_pt.configure_column(
-                    col,
+            for col in df_patient.select_dtypes(include = ["number", "float", "int64").columns:
+            #gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
+                gb_pt.configure_column( col,
                     filter="agNumberColumnFilter",
+                    floatingFilter=True,
+                    resizable=True,
                     type=["numericColumn"]
                 )
+             #for col in df_patient.select_dtypes(include="number").columns:
+             #   gb_pt.configure_column(
+             #       col,
+             #       filter="agNumberColumnFilter",
+             #       type=["numericColumn"]
+             #   )
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
             grid_response = AgGrid(
@@ -207,10 +221,12 @@ if selected == "Tabel Pivot Pending Claims":
                 fit_columns_on_grid_load=False,
                 height=650,
                 use_container_width=True,
-                key=f"grid_{name_file}",
+                key=f"grid_v2_{name_file}",
                 enable_enterprise_modules=True,
                 data_return_mode = "FILTERED_AND_SORTED",
             )
+
+
             df_filtered = grid_response["data"]
             if not df_filtered.empty:
                 buffer = io.BytesIO()
@@ -225,3 +241,4 @@ if selected == "Tabel Pivot Pending Claims":
                     
         except Exception as e:
             st.error(f"Gagal memuat {name_file}: {e}")
+#################
