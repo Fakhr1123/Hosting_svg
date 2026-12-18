@@ -192,22 +192,28 @@ if selected == "Tabel Pivot Pending Claims":
             df_patient = df_patient.copy()
             df_patient.columns = df_patient.columns.str.strip()
             kolom_angka = ["Claims ID", "Claims Status", "Aging", "Last Transaction Status", "Amount Incurred"]
-            for col in df_patient.columns:
+            for col in kolom_angka:
                 if col in df_patient.columns:
                     df_patient[col] = pd.to_numeric(
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
                     )
             
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+            gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
+            gb_detail.configure_default_column(
+                filter="agSetColumnFilter",
+                floatingFilter=True,
+                resizable=True
+            )
             for col in df_patient.select_dtypes(include = ["number", "float", "int64"]).columns:
-                gb_pt.configure_column( col,
+                gb_detail.configure_column( col,
                     filter="agNumberColumnFilter",
                     floatingFilter=True,
                     resizable=True,
                     type=["numericColumn"]
                 )
-            gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
-            gridOptions_pt = gb_pt.build()
+            gb_detail.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
+            gridOptions_pt = gb_detail.build()
             grid_response = AgGrid(
                 df_patient,
                 gridOptions=gridOptions_pt,
