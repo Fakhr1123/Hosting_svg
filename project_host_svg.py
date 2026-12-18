@@ -215,7 +215,7 @@ if selected == "Tabel Pivot Pending Claims":
                 fit_columns_on_grid_load=False,
                 height=650,
                 use_container_width=True,
-                key=f"grid_v2_{name_file}",
+                key=f"grid_v3_{name_file}",
                 enable_enterprise_modules=True,
                 data_return_mode = "FILTERED_AND_SORTED",
             )
