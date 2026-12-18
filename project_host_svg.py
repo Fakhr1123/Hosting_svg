@@ -235,5 +235,5 @@ if selected == "Tabel Pivot Pending Claims":
                     
         except Exception as e:
             st.error(f"Gagal memuat {name_file}: {e}")
-            st.code(traceback.format_exc())
+
 #################
