@@ -124,15 +124,16 @@ if selected == "Tabel Pivot Pending Claims":
         nama_file = f"{prefix}_{pilihan}.enc"
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
     
-        
+        nilai_total = None
         try:
             df_patient = muat_file_enc(nama_file).copy()
             df_patient.columns = df_patient.columns.str.strip()
             df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
-            nilai_total = df_patient.loc[df_patient["Aging Group"]=="Total", "Total Pending"].values[0]
-    
+            
             if "Total Pending" in df_patient.columns:
                 df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"], errors="coerce")
+                
+            nilai_total = df_patient.loc[df_patient["Aging Group"]=="Total", "Total Pending"].values[0]
     
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
     
