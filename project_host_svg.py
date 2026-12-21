@@ -140,9 +140,8 @@ if selected == "Tabel Pivot Pending Claims":
             if "Claims ID" in df_patient.columns:
                 gb_pt.configure_column(
                     "Claims ID",
-                    filter="agNumberColumnFilter",
-                    floatingFilter=True,
-                    type=["numericColumn"]
+                    filter="agSetColumnFilter",
+                    resizable = True
                 )
     
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
