@@ -120,11 +120,19 @@ if selected == "Tabel Pivot Pending Claims":
     )
     st.info(f"Pivot Aging: **{kategori_map[pilihan]}**")
 
+    kolom_aging_map = {
+        1 : "Aging Group",
+        2 : "Aging Group_r",
+        3 : "Aging Group_r",
+        4 : "Aging Group Allianz",
+        5 : "Aging Group"
+    }
     for prefix, judul in [("pv_pending", "Pivot Table")]:
         nama_file = f"{prefix}_{pilihan}.enc"
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
-    
+        kolom_aging = kolom_aging_map.get(pilihan, "Aging Group")
         nilai_total = None
+        
         try:
             df_patient = muat_file_enc(nama_file).copy()
             df_patient.columns = df_patient.columns.str.strip()
@@ -133,12 +141,12 @@ if selected == "Tabel Pivot Pending Claims":
             if "Total Pending" in df_patient.columns:
                 df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"].astype(str).str.strip(), errors="coerce")
                 
-            nilai_total = df_patient.loc[df_patient["Aging Group"].astype(str).str.strip()=="Total", "Total Pending"].dropna()
+            nilai_total = df_patient.loc[df_patient[kolom_aging].astype(str).str.strip()=="Total", "Total Pending"].dropna()
             
             if not nilai_total.empty:
                 milai_total  = int(nilai_total.iloc[0])
     
-            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(nilai_total)} claim)")
     
             gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
@@ -206,7 +214,7 @@ if selected == "Tabel Pivot Pending Claims":
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
                     )
             
-            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
+            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
             gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
             gb_detail.configure_default_column(
                 filter="agSetColumnFilter",
