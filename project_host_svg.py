@@ -144,7 +144,7 @@ if selected == "Tabel Pivot Pending Claims":
             nilai_total = df_patient.loc[df_patient[kolom_aging].astype(str).str.strip()=="Total", "Total Pending"].dropna()
             
             if not nilai_total.empty:
-                milai_total  = int(nilai_total.iloc[0])
+                nilai_total  = int(nilai_total.iloc[0])
     
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
     
