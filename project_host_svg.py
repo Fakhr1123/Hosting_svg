@@ -143,6 +143,7 @@ if selected == "Tabel Pivot Pending Claims":
                     filter="agSetColumnFilter",
                     resizable = True
                 )
+            df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
     
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
