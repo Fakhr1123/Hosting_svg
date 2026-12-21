@@ -131,9 +131,12 @@ if selected == "Tabel Pivot Pending Claims":
             df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
             
             if "Total Pending" in df_patient.columns:
-                df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"], errors="coerce")
+                df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"].astype(str).str.strip(), errors="coerce")
                 
-            nilai_total = df_patient.loc[df_patient["Aging Group"]=="Total", "Total Pending"].values[0]
+            nilai_total = df_patient.loc[df_patient["Aging Group"].astype(str).str.strip()=="Total", "Total Pending"].dropna()
+            
+            if not nilai_total.empty:
+                milai_total  = int(nilai_total.iloc[0])
     
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
     
