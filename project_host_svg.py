@@ -125,7 +125,7 @@ if selected == "Tabel Pivot Pending Claims":
         2 : "Aging Group_r",
         3 : "Aging Group_r",
         4 : "Aging Group Allianz",
-        5 : "Aging Group"
+        5 : "Aging Group Allianz"
     }
     for prefix, judul in [("pv_pending", "Pivot Table")]:
         nama_file = f"{prefix}_{pilihan}.enc"
