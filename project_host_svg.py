@@ -129,6 +129,7 @@ if selected == "Tabel Pivot Pending Claims":
             df_patient = muat_file_enc(nama_file).copy()
             df_patient.columns = df_patient.columns.str.strip()
             df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
+            nilai_total = df_patient.loc[df_patient["Aging Group"]=="Total", "Total Pending"].values[0]
     
             if "Total Pending" in df_patient.columns:
                 df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"], errors="coerce")
@@ -201,7 +202,7 @@ if selected == "Tabel Pivot Pending Claims":
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
                     )
             
-            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
             gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
             gb_detail.configure_default_column(
                 filter="agSetColumnFilter",
