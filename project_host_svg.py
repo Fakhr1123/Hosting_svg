@@ -124,12 +124,13 @@ if selected == "Tabel Pivot Pending Claims":
         nama_file = f"{prefix}_{pilihan}.enc"
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
     
+        df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
         try:
             df_patient = muat_file_enc(nama_file).copy()
             df_patient.columns = df_patient.columns.str.strip()
     
-            if "Claims ID" in df_patient.columns:
-                df_patient["Claims ID"] = pd.to_numeric(df_patient["Claims ID"], errors="coerce")
+            if "Total Pending" in df_patient.columns:
+                df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"], errors="coerce")
     
             st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
     
@@ -137,13 +138,13 @@ if selected == "Tabel Pivot Pending Claims":
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
     
             # Terapkan filter angka khusus untuk Claims ID
-            if "Claims ID" in df_patient.columns:
+            if "Total Pending" in df_patient.columns:
                 gb_pt.configure_column(
-                    "Claims ID",
+                    "Total Pending",
                     filter="agSetColumnFilter",
                     resizable = True
                 )
-            df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
+        
     
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
@@ -160,7 +161,7 @@ if selected == "Tabel Pivot Pending Claims":
             )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
-
+    
 ##################
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
