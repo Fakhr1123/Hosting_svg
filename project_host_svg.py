@@ -182,7 +182,7 @@ if selected == "Tabel Pivot Pending Claims":
         if os.path.exists(path_file):
             mtime = os.path.getmtime(path_file)
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
-            st.success(f"Update terbaru: {dt_wib}")
+            st.warning(f"Update terbaru: {dt_wib}")
 ################################
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
