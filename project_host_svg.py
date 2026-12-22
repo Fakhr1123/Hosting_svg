@@ -30,10 +30,10 @@ st.markdown(
 selected = option_menu(
     menu_title="Menu",
     options=["Tabel Pivot Pending Claims", "Visualisasi Data Pending (Cashless)"],
-    menu_icon="columns-gap",
+    menu_icon="🖥️",
         icons=[        
-        "gear-fill",          
-        "journal-text"       
+        "📊",          
+        "⏏️"       
     ],
     default_index=0,
     orientation="vertical"
@@ -147,7 +147,7 @@ if selected == "Tabel Pivot Pending Claims":
             if not nilai_total.empty:
                 nilai_total  = int(nilai_total.iloc[0])
     
-            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
+            st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
     
             gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
@@ -182,7 +182,7 @@ if selected == "Tabel Pivot Pending Claims":
         if os.path.exists(path_file):
             mtime = os.path.getmtime(path_file)
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
-            st.warning(f"Update terbaru: {dt_wib}")
+            st.warning(f"Update terbaru 🔄: {dt_wib}")
 ################################
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
@@ -221,7 +221,7 @@ if selected == "Tabel Pivot Pending Claims":
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
                     )
         #ubah    
-            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+            st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
             gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
             gb_detail.configure_default_column(
                 filter="agSetColumnFilter",
@@ -256,7 +256,7 @@ if selected == "Tabel Pivot Pending Claims":
                 buffer = io.BytesIO()
                 df_filtered.to_excel(buffer, index = False)
                 st.download_button(
-                    label = f"Download data yang sudah difilter sebanyak-({len(df_filtered)}) baris",
+                    label = f"✅Download data yang sudah difilter sebanyak-({len(df_filtered)}) baris",
                     data = buffer.getvalue(),
                     file_name = f"patient_pending_{pilihan}.xlsx",
                     mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
