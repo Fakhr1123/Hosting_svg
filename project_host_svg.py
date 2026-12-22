@@ -221,7 +221,7 @@ if selected == "Tabel Pivot Pending Claims":
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
                     )
         #ubah    
-        st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
             gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
             gb_detail.configure_default_column(
                 filter="agSetColumnFilter",
