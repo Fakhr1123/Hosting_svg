@@ -220,8 +220,8 @@ if selected == "Tabel Pivot Pending Claims":
                     df_patient[col] = pd.to_numeric(
                         df_patient[col].astype(str).str.replace(",", "").str.strip(), errors = "coerce"
                     )
-            
-            st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+        #ubah    
+        st.success(f"Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
             gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
             gb_detail.configure_default_column(
                 filter="agSetColumnFilter",
