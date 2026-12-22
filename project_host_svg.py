@@ -5,6 +5,7 @@ from st_aggrid import AgGrid, GridOptionsBuilder
 from streamlit_option_menu import option_menu
 import re
 import traceback
+from datetime import datetime, timedelta
 ###CSS
 st.set_page_config(layout="wide")
 ###CSS
@@ -175,8 +176,14 @@ if selected == "Tabel Pivot Pending Claims":
             )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
-    
-##################
+##################################### yang ditambahkan
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        path_file = os.path.join(base_dir, nama_file)
+        if os.path.exists(path_file):
+            mtime = os.path.getmtime(path_file)
+            dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
+            st.success(f"Update terbaru: {dt_wib}")
+################################
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
         st.session_state[state_key] = False
