@@ -30,10 +30,10 @@ st.markdown(
 selected = option_menu(
     menu_title="Menu",
     options=["Tabel Pivot Pending Claims", "Visualisasi Data Pending (Cashless)"],
-    menu_icon="🖥️",
+    menu_icon="display",
         icons=[        
-        "📊",          
-        "⏏️"       
+        "bar-chart-line",          
+        "box-arrow-up"       
     ],
     default_index=0,
     orientation="vertical"
