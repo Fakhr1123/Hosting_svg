@@ -169,7 +169,7 @@ if selected == "Tabel Pivot Pending Claims":
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
 ##################################### yang ditambahkan
-        base_dir = os.path.dirname(os.path.abspath(__file__))
+        #base_dir = os.path.dirname(os.path.abspath(__file__))
         path_file = os.path.join(base_dir, nama_file)
         if os.path.exists(path_file):
             mtime = os.path.getmtime(path_file)
