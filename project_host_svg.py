@@ -127,25 +127,25 @@ if selected == "Tabel Pivot Pending Claims":
         nilai_total = None
         
         try:
-            df_patient = muat_file_enc(nama_file).copy()
-            df_patient.columns = df_patient.columns.str.strip()
-            df_patient.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
+            df_pivot = muat_file_enc(nama_file).copy()
+            df_pivot.columns = df_pivot.columns.str.strip()
+            df_pivot.rename(columns={"Claims ID": "Total Pending"}, inplace = True)
             
-            if "Total Pending" in df_patient.columns:
-                df_patient["Total Pending"] = pd.to_numeric(df_patient["Total Pending"].astype(str).str.strip(), errors="coerce")
+            if "Total Pending" in df_pivot.columns:
+                df_pivot["Total Pending"] = pd.to_numeric(df_pivot["Total Pending"].astype(str).str.strip(), errors="coerce")
                 
-            nilai_total = df_patient.loc[df_patient[kolom_aging].astype(str).str.strip()=="Total", "Total Pending"].dropna()
+            nilai_total = df_pivot.loc[df_pivot[kolom_aging].astype(str).str.strip()=="Total", "Total Pending"].dropna()
             
             if not nilai_total.empty:
                 nilai_total  = int(nilai_total.iloc[0])
     
             st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
     
-            gb_pt = GridOptionsBuilder.from_dataframe(df_patient)
+            gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
     
             # Terapkan filter angka khusus untuk Claims ID
-            if "Total Pending" in df_patient.columns:
+            if "Total Pending" in df_pivot.columns:
                 gb_pt.configure_column(
                     "Total Pending",
                     filter="agSetColumnFilter",
@@ -157,7 +157,7 @@ if selected == "Tabel Pivot Pending Claims":
             gridOptions_pt = gb_pt.build()
     
             grid_response = AgGrid(
-                df_patient,
+                df_pivot,
                 gridOptions=gridOptions_pt,
                 fit_columns_on_grid_load=False,
                 height=650,
