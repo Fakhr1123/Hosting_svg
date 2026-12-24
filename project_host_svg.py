@@ -174,15 +174,15 @@ if selected == "Tabel Pivot Pending Claims":
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
             st.warning(f"Update terbaru 🔄: {dt_wib}")
 ################################
-    list_df = []
-    for i in range(1, 4):
-        prefix=kategori_map[i]
-        nama_file = f"{prefix}_{i}.enc"
-        df_temp = muat_file_enc(nama_file).copy()
-        df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
-        list_df.append(df_temp)
-        
-    df_copy_pivot = pd.concat(list_df, ignore_index = True)
+        list_df = []
+        for i in range(1, 4):
+            prefix=kategori_map[i]
+            nama_file = f"{prefix}_{i}.enc"
+            df_temp = muat_file_enc(nama_file).copy()
+            df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
+            list_df.append(df_temp)
+            
+        df_copy_pivot = pd.concat(list_df, ignore_index = True)
 #################################
 
     
