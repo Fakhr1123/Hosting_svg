@@ -168,21 +168,21 @@ if selected == "Tabel Pivot Pending Claims":
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
 ##################################### yang ditambahkan
-        #base_dir = os.path.dirname(os.path.abspath(__file__))
         path_file = os.path.join(base_dir, nama_file)
         if os.path.exists(path_file):
             mtime = os.path.getmtime(path_file)
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
             st.warning(f"Update terbaru 🔄: {dt_wib}")
 ################################
-        list_df = []
-        for i in pilihan:
-            nama_file = f"{prefix}_{i}.enc"
-            df_temp = muat_file_enc(nama_file).copy()
-            df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
-            list_df.append(df_temp)
-            
-        df_copy_pivot = pd.concat(list_df, ignore_index = True)
+    list_df = []
+    for i in range(1, 4):
+        prefix=kategori_map[i]
+        nama_file = f"{prefix}_{i}.enc"
+        df_temp = muat_file_enc(nama_file).copy()
+        df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
+        list_df.append(df_temp)
+        
+    df_copy_pivot = pd.concat(list_df, ignore_index = True)
 #################################
 
     
