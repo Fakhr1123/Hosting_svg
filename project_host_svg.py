@@ -152,7 +152,6 @@ if selected == "Tabel Pivot Pending Claims":
                     resizable = True
                 )
         
-    
             gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
             gridOptions_pt = gb_pt.build()
     
@@ -176,6 +175,17 @@ if selected == "Tabel Pivot Pending Claims":
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
             st.warning(f"Update terbaru 🔄: {dt_wib}")
 ################################
+        list_df = []
+        for i in pilihan:
+            nama_file = f"{prefix}_{i}.enc"
+            df_temp = muat_file_enc(nama_file).copy()
+            df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
+            list_df.append(df_temp)
+            
+        df_copy_pivot = pd.concat(list_df, ignore_index = True)
+#################################
+
+    
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
         st.session_state[state_key] = False
