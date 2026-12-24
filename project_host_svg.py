@@ -183,7 +183,7 @@ if selected == "Tabel Pivot Pending Claims":
             list_df.append(df_temp)
             
         df_copy_pivot = pd.concat(list_df, ignore_index = True)
-        df_copy_pivot.sort_values(by = "Aging", ascending = False, inplace= True)
+        #df_copy_pivot.sort_values(by = "Aging", ascending = False, inplace= True)
 #################################
 
     
