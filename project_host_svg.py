@@ -122,7 +122,7 @@ if selected == "Tabel Pivot Pending Claims":
     }
     
     Aging_map = {
-        1: "Aging"
+        1: "Aging",
         2: "Aging_r"
     }
     
