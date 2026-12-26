@@ -120,6 +120,12 @@ if selected == "Tabel Pivot Pending Claims":
         4 : "Aging Group Allianz",
         5 : "Aging Group Allianz"
     }
+    
+    Aging_map = {
+        1: "Aging"
+        2: "Aging_r"
+    }
+    
     for prefix, judul in [("pv_pending", "Pivot Table")]:
         nama_file = f"{prefix}_{pilihan}.enc"
         st.subheader(f"{judul}-{kategori_map[pilihan]}")
@@ -181,7 +187,8 @@ if selected == "Tabel Pivot Pending Claims":
                 nama_file = f"patient_pending_{i}.enc"
                 df_temp = muat_file_enc(nama_file).copy()
                 kolom_aging_i = kolom_aging_map.get(i, "Aging Group")
-                df_temp.rename(columns={kolom_aging_i:"Aging Group"}, inplace = True)
+                kolom_aging_j = aging_map.get(i, "Aging")
+                df_temp.rename(columns={kolom_aging_j:"Aging", kolom_aging_i:"Aging Group"}, inplace=True)
                 list_df.append(df_temp)
                 
             df_copy_data = pd.concat(list_df, ignore_index = True)
