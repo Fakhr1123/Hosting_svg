@@ -140,33 +140,7 @@ if selected == "Tabel Pivot Pending Claims":
                 nilai_total  = int(nilai_total.iloc[0])
     
             st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
-    
-            gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
-            gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
-    
-            # Terapkan filter angka khusus untuk Claims ID
-            if "Total Pending" in df_pivot.columns:
-                gb_pt.configure_column(
-                    "Total Pending",
-                    filter="agSetColumnFilter",
-                    resizable = True
-                )
-        
-            gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
-            gridOptions_pt = gb_pt.build()
-    
-            grid_response = AgGrid(
-                df_pivot,
-                gridOptions=gridOptions_pt,
-                fit_columns_on_grid_load=False,
-                height=650,
-                use_container_width=True,
-                key=f"grid_v2_{nama_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
-                enable_enterprise_modules=True,
-                data_return_mode="FILTERED_AND_SORTED",
-            )
-        except Exception as e:
-            st.error(f"Gagal memuat {nama_file}: {e}")
+        #fungsi aggrid sebelumnya
 ##################################### yang ditambahkan
         path_file = os.path.join(base_dir, nama_file)
         if os.path.exists(path_file):
@@ -182,19 +156,58 @@ if selected == "Tabel Pivot Pending Claims":
             df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
             list_df.append(df_temp)
             
-        df_copy_pivot = pd.concat(list_df, ignore_index = True)
-        df_copy_pivot.sort_values(by = "Aging", ascending = False, inplace= True)
-        df_copy_pivot = df_copy_pivot.head(10)
-        st.dialog("Aging yg 90 H")
+        df_copy_data = pd.concat(list_df, ignore_index = True)
+        df_copy_data.sort_values(by = "Aging", ascending = False, inplace= True)
+        df_copy_data = df_copy_data.head(10)
+        st.dialog("Aging yg 90 H", width = "large")
         def popupwarning(pesan):
             st.warning(pesan)
             if st.button("OK"):
                 return ()
-        if st.button("Warning Aging"):
-            popwarning(df_copy_pivot)
+        
+        #############################
+        if "last_menu" not in st.session_state:
+            st.session_state.last_menu = None
+        if selected == "Tabel Pivot Pending Claims":
+            if st.session_state.last_menu != "Tabel Pivot Pending Claims":
+                st.session_state.last_menu = "Tabel Pivot Pending Claims"
+                popupwarning(df_copy_data)
+            if st.button("Pop Up Pending Warning"):
+                popupwarning(df_copy_data)
+        else:
+            st.session_state.last_menu == selected
+            st.success("Menu Visualisasi")
+            
+                
         
 #################################
+        gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
+        gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
+    
+        # Terapkan filter angka khusus untuk Claims ID
+        if "Total Pending" in df_pivot.columns:
+            gb_pt.configure_column(
+                "Total Pending",
+                filter="agSetColumnFilter",
+                resizable = True
+            )
+    
+        gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
+        gridOptions_pt = gb_pt.build()
 
+        grid_response = AgGrid(
+            df_pivot,
+            gridOptions=gridOptions_pt,
+            fit_columns_on_grid_load=False,
+            height=650,
+            use_container_width=True,
+            key=f"grid_v2_{nama_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
+            enable_enterprise_modules=True,
+            data_return_mode="FILTERED_AND_SORTED",
+        )
+        except Exception as e:
+            st.error(f"Gagal memuat {nama_file}: {e}")
+#########################################################
     
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
