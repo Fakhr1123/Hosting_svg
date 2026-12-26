@@ -26,6 +26,22 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+st.markdown("""
+<style>
+div.stButton > button[kind="primary"] {
+    background-color: #d93025;
+    border-color: #d93025;
+    color: white;
+}
+div.stButton > button[kind="primary"]:hover {
+    background-color: #b3261e;
+    border-color: #b3261e;
+    color: white;
+}
+</style>
+""", unsafe_allow_html=True)
+
 ###Python
 selected = option_menu(
     menu_title="Menu",
@@ -212,7 +228,7 @@ if selected == "Tabel Pivot Pending Claims":
             if st.session_state.last_menu != "Tabel Pivot Pending Claims":
                 st.session_state.last_menu = "Tabel Pivot Pending Claims"
                 popupwarning(muat_data_pending_all())
-            if st.button("Pop Up Pending Warning"):
+            if st.button("Warning", type="primary"):
                 popupwarning(muat_data_pending_all())
         else:
             st.session_state.last_menu == selected
