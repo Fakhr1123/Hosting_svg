@@ -140,47 +140,6 @@ if selected == "Tabel Pivot Pending Claims":
                 nilai_total  = int(nilai_total.iloc[0])
     
             st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
-        #fungsi aggrid sebelumnya
-##################################### yang ditambahkan
-        path_file = os.path.join(base_dir, nama_file)
-        if os.path.exists(path_file):
-            mtime = os.path.getmtime(path_file)
-            dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
-            st.warning(f"Update terbaru 🔄: {dt_wib}")
-################################
-        list_df = []
-        for i in range(1, 4):
-            prefix=kategori_map[i]
-            nama_file = f"patient_pending_{i}.enc"
-            df_temp = muat_file_enc(nama_file).copy()
-            df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
-            list_df.append(df_temp)
-            
-        df_copy_data = pd.concat(list_df, ignore_index = True)
-        df_copy_data.sort_values(by = "Aging", ascending = False, inplace= True)
-        df_copy_data = df_copy_data.head(10)
-        st.dialog("Aging yg 90 H", width = "large")
-        def popupwarning(pesan):
-            st.warning(pesan)
-            if st.button("OK"):
-                return ()
-        
-        #############################
-        if "last_menu" not in st.session_state:
-            st.session_state.last_menu = None
-        if selected == "Tabel Pivot Pending Claims":
-            if st.session_state.last_menu != "Tabel Pivot Pending Claims":
-                st.session_state.last_menu = "Tabel Pivot Pending Claims"
-                popupwarning(df_copy_data)
-            if st.button("Pop Up Pending Warning"):
-                popupwarning(df_copy_data)
-        else:
-            st.session_state.last_menu == selected
-            st.success("Menu Visualisasi")
-            
-                
-        
-#################################
             gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
         
@@ -207,8 +166,47 @@ if selected == "Tabel Pivot Pending Claims":
             )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
-#########################################################
-    
+
+##################################### yang ditambahkan
+        path_file = os.path.join(base_dir, nama_file)
+        if os.path.exists(path_file):
+            mtime = os.path.getmtime(path_file)
+            dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
+            st.warning(f"Update terbaru 🔄: {dt_wib}")
+################################
+        list_df = []
+        for i in range(1, 4):
+            prefix=kategori_map[i]
+            nama_file = f"patient_pending_{i}.enc"
+            df_temp = muat_file_enc(nama_file).copy()
+            df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
+            list_df.append(df_temp)
+            
+        df_copy_data = pd.concat(list_df, ignore_index = True)
+        df_copy_data.sort_values(by = "Aging", ascending = False, inplace= True)
+        df_copy_data = df_copy_data.head(10)
+        @st.dialog("Aging yg 90 H", width = "large")
+        def popupwarning(datadf):
+            st.daata_frame(datadf)
+            if st.button("OK"):
+                return ()
+        
+        #############################
+        if "last_menu" not in st.session_state:
+            st.session_state.last_menu = None
+        if selected == "Tabel Pivot Pending Claims":
+            if st.session_state.last_menu != "Tabel Pivot Pending Claims":
+                st.session_state.last_menu = "Tabel Pivot Pending Claims"
+                popupwarning(df_copy_data)
+            if st.button("Pop Up Pending Warning"):
+                popupwarning(df_copy_data)
+        else:
+            st.session_state.last_menu == selected
+            st.success("Menu Visualisasi")
+            
+                
+        
+#################################    
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
         st.session_state[state_key] = False
