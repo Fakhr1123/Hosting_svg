@@ -181,30 +181,30 @@ if selected == "Tabel Pivot Pending Claims":
                 
         
 #################################
-        gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
-        gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
+            gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
+            gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
+        
+            # Terapkan filter angka khusus untuk Claims ID
+            if "Total Pending" in df_pivot.columns:
+                gb_pt.configure_column(
+                    "Total Pending",
+                    filter="agSetColumnFilter",
+                    resizable = True
+                )
+        
+            gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
+            gridOptions_pt = gb_pt.build()
     
-        # Terapkan filter angka khusus untuk Claims ID
-        if "Total Pending" in df_pivot.columns:
-            gb_pt.configure_column(
-                "Total Pending",
-                filter="agSetColumnFilter",
-                resizable = True
+            grid_response = AgGrid(
+                df_pivot,
+                gridOptions=gridOptions_pt,
+                fit_columns_on_grid_load=False,
+                height=650,
+                use_container_width=True,
+                key=f"grid_v2_{nama_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
+                enable_enterprise_modules=True,
+                data_return_mode="FILTERED_AND_SORTED",
             )
-    
-        gb_pt.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
-        gridOptions_pt = gb_pt.build()
-
-        grid_response = AgGrid(
-            df_pivot,
-            gridOptions=gridOptions_pt,
-            fit_columns_on_grid_load=False,
-            height=650,
-            use_container_width=True,
-            key=f"grid_v2_{nama_file}",  # Ubah key sedikit jika browser masih menyimpan state lama
-            enable_enterprise_modules=True,
-            data_return_mode="FILTERED_AND_SORTED",
-        )
         except Exception as e:
             st.error(f"Gagal memuat {nama_file}: {e}")
 #########################################################
