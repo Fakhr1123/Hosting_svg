@@ -180,7 +180,8 @@ if selected == "Tabel Pivot Pending Claims":
                 prefix=kategori_map[i]
                 nama_file = f"patient_pending_{i}.enc"
                 df_temp = muat_file_enc(nama_file).copy()
-                df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
+                kolom_aging_i = kolom_aging_map.get(i, "Aging Group")
+                df_temp.rename(columns={kolom_aging_i:"Aging Group"}, inplace = True)
                 list_df.append(df_temp)
                 
             df_copy_data = pd.concat(list_df, ignore_index = True)
