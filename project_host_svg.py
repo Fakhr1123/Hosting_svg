@@ -185,9 +185,9 @@ if selected == "Tabel Pivot Pending Claims":
         df_copy_data = pd.concat(list_df, ignore_index = True)
         df_copy_data.sort_values(by = "Aging", ascending = False, inplace= True)
         df_copy_data = df_copy_data.head(10)
-        @st.dialog("Aging yg 90 H", width = "large")
+        @st.dialog("Aging 90 H", width = "large")
         def popupwarning(datadf):
-            st.data_frame(datadf)
+            st.dataframe(datadf)
             if st.button("OK"):
                 return ()
         
