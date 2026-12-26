@@ -177,7 +177,7 @@ if selected == "Tabel Pivot Pending Claims":
         list_df = []
         for i in range(1, 4):
             prefix=kategori_map[i]
-            nama_file = f"pv_pending_{i}.enc"
+            nama_file = f"patient_pending_{i}.enc"
             df_temp = muat_file_enc(nama_file).copy()
             df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
             list_df.append(df_temp)
