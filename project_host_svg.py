@@ -189,7 +189,7 @@ if selected == "Tabel Pivot Pending Claims":
         def popupwarning(datadf):
             st.dataframe(datadf)
             if st.button("OK"):
-                return ()
+                st.rerun()
         
         #############################
         if "last_menu" not in st.session_state:
