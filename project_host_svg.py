@@ -189,6 +189,7 @@ if selected == "Tabel Pivot Pending Claims":
         
         @st.dialog("Aging Mendekati 90 H", width = "large")    
         def popupwarning(datadf):
+            st.warning("Perhatian")
             st.dataframe(datadf)
             if st.button("OK"):
                 st.rerun()
@@ -199,9 +200,9 @@ if selected == "Tabel Pivot Pending Claims":
         if selected == "Tabel Pivot Pending Claims":
             if st.session_state.last_menu != "Tabel Pivot Pending Claims":
                 st.session_state.last_menu = "Tabel Pivot Pending Claims"
-                popupwarning(muat_data_pending_all)
+                popupwarning(muat_data_pending_all())
             if st.button("Pop Up Pending Warning"):
-                popupwarning(muat_data_pending_all)
+                popupwarning(muat_data_pending_all())
         else:
             st.session_state.last_menu == selected
             st.success("Menu Visualisasi")
