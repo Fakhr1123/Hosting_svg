@@ -184,6 +184,15 @@ if selected == "Tabel Pivot Pending Claims":
             
         df_copy_pivot = pd.concat(list_df, ignore_index = True)
         df_copy_pivot.sort_values(by = "Aging", ascending = False, inplace= True)
+        df_copy_pivot = df_copy_pivot.head(10)
+        st.dialog("Aging yg 90 H")
+        def popupwarning(pesan):
+            st.warning(pesan)
+            if st.button("OK"):
+                return ()
+        if st.button("Warning Aging"):
+            popwarning(df_copy_pivot)
+        
 #################################
 
     
