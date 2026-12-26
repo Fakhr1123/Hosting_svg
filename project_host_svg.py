@@ -174,18 +174,20 @@ if selected == "Tabel Pivot Pending Claims":
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
             st.warning(f"Update terbaru 🔄: {dt_wib}")
 ################################
-        list_df = []
-        for i in range(1, 4):
-            prefix=kategori_map[i]
-            nama_file = f"patient_pending_{i}.enc"
-            df_temp = muat_file_enc(nama_file).copy()
-            df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
-            list_df.append(df_temp)
+        def muat_data_pending_all():
+            list_df = []
+            for i in range(1, 4):
+                prefix=kategori_map[i]
+                nama_file = f"patient_pending_{i}.enc"
+                df_temp = muat_file_enc(nama_file).copy()
+                df_temp.rename(columns={kolom_aging:"Aging Group"}, inplace = True)
+                list_df.append(df_temp)
+                
+            df_copy_data = pd.concat(list_df, ignore_index = True)
+            return df_copy_data.sort_values(by = "Aging", ascending = False, inplace= True).head(10)
             
-        df_copy_data = pd.concat(list_df, ignore_index = True)
-        df_copy_data.sort_values(by = "Aging", ascending = False, inplace= True)
-        df_copy_data = df_copy_data.head(10)
-        @st.dialog("Aging 90 H", width = "large")
+        
+        @st.dialog("Aging Mendekati 90 H", width = "large")    
         def popupwarning(datadf):
             st.dataframe(datadf)
             if st.button("OK"):
@@ -197,15 +199,13 @@ if selected == "Tabel Pivot Pending Claims":
         if selected == "Tabel Pivot Pending Claims":
             if st.session_state.last_menu != "Tabel Pivot Pending Claims":
                 st.session_state.last_menu = "Tabel Pivot Pending Claims"
-                popupwarning(df_copy_data)
+                popupwarning(muat_data_pending_all)
             if st.button("Pop Up Pending Warning"):
-                popupwarning(df_copy_data)
+                popupwarning(muat_data_pending_all)
         else:
             st.session_state.last_menu == selected
             st.success("Menu Visualisasi")
             
-                
-        
 #################################    
     state_key = f"tampilkan_detail_{pilihan}"
     if state_key not in st.session_state:
