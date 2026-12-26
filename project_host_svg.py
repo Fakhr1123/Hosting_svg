@@ -187,7 +187,7 @@ if selected == "Tabel Pivot Pending Claims":
                 nama_file = f"patient_pending_{i}.enc"
                 df_temp = muat_file_enc(nama_file).copy()
                 kolom_aging_i = kolom_aging_map.get(i, "Aging Group")
-                kolom_aging_j = aging_map.get(i, "Aging")
+                kolom_aging_j = Aging_map.get(i, "Aging")
                 df_temp.rename(columns={kolom_aging_j:"Aging", kolom_aging_i:"Aging Group"}, inplace=True)
                 list_df.append(df_temp)
                 
