@@ -193,7 +193,8 @@ if selected == "Tabel Pivot Pending Claims":
                 list_df.append(df_temp)
                 
             df_copy_data = pd.concat(list_df, ignore_index = True)
-            return df_copy_data.sort_values(by = "Aging", ascending = False).head(10)
+            if 60<=df_copy_data["Aging"]<=90:
+                return df_copy_data[60<=df_copy_data["Aging"]<=90].sort_values(by = "Aging", ascending = False)
             
         
         @st.dialog("Aging Mendekati 90 H", width = "large")    
