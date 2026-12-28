@@ -218,7 +218,7 @@ if selected == "Tabel Pivot Pending Claims":
         def popupwarning(datadf):
             st.warning("Perhatian")
             st.dataframe(datadf)
-            if st.button("OK"):
+            if st.button("OK", type="primary"):
                 st.rerun()
         
         #############################
