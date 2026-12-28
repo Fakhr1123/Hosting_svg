@@ -163,6 +163,7 @@ if selected == "Tabel Pivot Pending Claims":
                 nilai_total  = int(nilai_total.iloc[0])
     
             st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({nilai_total} claim)")
+#################################################
             gb_pt = GridOptionsBuilder.from_dataframe(df_pivot)
             gb_pt.configure_default_column(filter="agSetColumnFilter", floatingFilter=True, resizable=True)
         
@@ -273,6 +274,7 @@ if selected == "Tabel Pivot Pending Claims":
                     )
         #ubah    
             st.success(f"✅Total claim Pending **{kategori_map[pilihan]}** sebanyak ({len(df_patient)} claim)")
+#######################################    
             gb_detail = GridOptionsBuilder.from_dataframe(df_patient)
             gb_detail.configure_default_column(
                 filter="agSetColumnFilter",
