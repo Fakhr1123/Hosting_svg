@@ -45,7 +45,7 @@ div.stButton > button[kind="primary"]:hover {
 ###Python
 selected = option_menu(
     menu_title="Menu",
-    options=["Tabel Pivot Pending Claims", "Visualisasi Data Pending (Cashless)"],
+    options=["Tabel Pivot Pending Claims", "Visualisasi Data Pending"],
     menu_icon="display",
         icons=[        
         "bar-chart-line",          
