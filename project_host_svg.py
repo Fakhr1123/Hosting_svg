@@ -55,10 +55,10 @@ selected = option_menu(
     orientation="vertical"
 )
 ##########
-if selected == "Visualisasi Data Pending (Cashless)":
+if selected == "Visualisasi Data Pending":
 
-    svg_files = {"Grafik Performa Aging> 30H":"grafik claim monitoring (1).svg",
-        "Provider Pending> 3 Claim Pending Aging> 15H":"grafik claim monitoring (2).svg",
+    svg_files = {"Grafik Performa Aging> 30H (Cashless)":"grafik claim monitoring (1).svg",
+        "Provider Pending> 10 Claim Pending Aging> 15H":"grafik claim monitoring (2).svg",
         "Grafik Pending Aging Tertinggi":"grafik claim monitoring (3).svg",
         "Grafik Top 20 Pending":"grafik claim monitoring (4).svg"}
     
