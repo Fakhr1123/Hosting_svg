@@ -211,7 +211,7 @@ if selected == "Tabel Pivot Pending Claims":
                 
             df_copy_data = pd.concat(list_df, ignore_index = True)
             if df_copy_data["Aging"].between(60,90, inclusive="both").any():
-                return df_copy_data[df_copy_data["Aging"].between(60,90, inclusive="both")].sort_values(by = "Aging", ascending = False, ignore_index=False)
+                return df_copy_data[df_copy_data["Aging"].between(60,90, inclusive="both")].sort_values(by = "Aging", ascending = False, ignore_index=True)
             return pd.Dataframe()
             
         
