@@ -196,7 +196,7 @@ if selected == "Tabel Pivot Pending Claims":
         if os.path.exists(path_file):
             mtime = os.path.getmtime(path_file)
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
-            st.warning(f"Minimal Update sebelum jam 12, jika data masih sama itu belum update.  \nUpdate terbaru 🔄: {dt_wib}")
+            st.warning(f"Minimal Update sebelum jam 12, jika data masih sama itu belum update.  \nUpdate terbaru/ rebooting 🔄: {dt_wib}")
 ####################################
         def muat_data_pending_all():
             list_df = []
