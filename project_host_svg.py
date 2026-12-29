@@ -197,7 +197,7 @@ if selected == "Tabel Pivot Pending Claims":
             mtime = os.path.getmtime(path_file)
             dt_wib = (datetime.utcfromtimestamp(mtime)+timedelta(hours=7)).strftime("%d %B %Y %H:%M WIB")
             st.warning(f"Minimal Update sebelum jam 12, jika data masih sama itu belum update.  \nUpdate terbaru 🔄: {dt_wib}")
-################################
+####################################
         def muat_data_pending_all():
             list_df = []
             for i in range(1, 4):
@@ -210,8 +210,10 @@ if selected == "Tabel Pivot Pending Claims":
                 list_df.append(df_temp)
                 
             df_copy_data = pd.concat(list_df, ignore_index = True)
-            if df_copy_data["Aging"].between(60,90, inclusive="both").any():
-                return df_copy_data[df_copy_data["Aging"].between(60,90, inclusive="both")].sort_values(by = "Aging", ascending = False, ignore_index=True)
+            if df_copy_data["Aging"].between(60,90, inclusive="both").any(): 
+                aging_max=df_copy_data[df_copy_data["Aging"].between(60,90, inclusive="both")].sort_values(by = "Aging", ascending = False, ignore_index=True)
+                aging_max.index = aging_max.index+1
+                return aging_max 
             return pd.Dataframe()
             
         
